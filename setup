@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Fetch the engine and the official 8-bit model into runtime/ (88 MB), checked against their published SHA-256.
+
+  ./setup                                 the engine, 22 voices and the model
+  ./setup chinese | japanese | cloning    one more part (14, 107 or 49 MB); the page can fetch these too
+"""
+
+import sys
+
+import engine
+import packs
+
+
+def main():
+    names = sys.argv[1:]
+    if any(name not in packs.PACKS for name in names):
+        print(__doc__.strip())
+        return 2
+    try:
+        if not (engine.LIB / "libneutts.so").is_file():
+            print("Fetching the engine", flush=True)
+            packs.engine_from_wheel()
+        if not all((engine.MODELS / name).is_file() for name in engine.WEIGHTS):
+            print("Fetching the model", flush=True)
+            engine.MODELS.mkdir(parents=True, exist_ok=True)
+            for _ in packs.from_hugging_face("SHA256SUMS", "LICENSE", *engine.WEIGHTS):
+                pass
+        for name in names:
+            print("Fetching", packs.PACKS[name]["name"], flush=True)
+            for _ in packs.install(name):
+                pass
+    except (packs.PackError, OSError) as error:
+        print(error)
+        return 1
+    print("Ready. Start it with: python3 server.py")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

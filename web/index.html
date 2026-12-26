@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utter</title>
+<meta name="description" content="Write a line and hear it spoken on this computer. The voice sets the type.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="font/flex.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<h1 class="unseen">Utter</h1>
+<main id="stage"></main>
+
+<footer id="dock">
+  <div id="trace" role="slider" tabindex="0" aria-label="Place in the speech" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><canvas></canvas></div>
+  <div class="tools">
+    <button id="speak" class="main" type="button">Speak</button>
+    <p id="clock"></p>
+    <button type="button" popovertarget="help">Help</button>
+    <button id="add" type="button">Add a voice</button>
+    <button id="save" type="button" popovertarget="saves" aria-describedby="clock">Save</button>
+  </div>
+  <div class="news">
+    <p id="note" role="status"></p>
+    <button id="undo" type="button" hidden>Undo</button>
+  </div>
+</footer>
+
+<div id="help" popover role="region" aria-label="How this works" tabindex="-1" autofocus>
+  <dl>
+    <dt>The words</dt><dd><b class="wide">Wide</b> is long, <b class="thick">thick</b> is loud, <b class="raised">raised</b> is high.</dd>
+    <dt>The line</dt><dd>Shows the same from start to end. Drag it to hear any part.</dd>
+    <dt>One word</dt><dd>Press it to hear the speech from there.</dd>
+    <dt>New take</dt><dd>Says the same words another way.</dd>
+  </dl>
+  <dl class="keys">
+    <dt>Double-click</dt><dd>Change the text at that word.</dd>
+    <dt>Space</dt><dd>Speak or pause.</dd>
+    <dt>Ctrl + Enter</dt><dd>Speak while you are writing.</dd>
+    <dt>Esc</dt><dd>Stop.</dd>
+  </dl>
+</div>
+
+<div id="saves" popover>
+  <button type="button" data-save="wav">Sound <small>WAV</small></button>
+  <button type="button" data-save="srt">Captions <small>SRT</small></button>
+  <button type="button" data-save="png">Picture <small>PNG</small></button>
+</div>
+
+<dialog id="cast" aria-label="Choose a voice">
+  <ul></ul>
+</dialog>
+
+<dialog id="learn" aria-labelledby="learn-title">
+  <form method="dialog">
+    <header>
+      <h2 id="learn-title">Add your own voice</h2>
+      <button class="shut" type="button">Close</button>
+    </header>
+    <p id="learn-say"></p>
+    <div id="learn-words"><label for="learn-text">Every word in the recording</label><textarea id="learn-text" rows="3" maxlength="600"></textarea></div>
+    <div class="learn-foot">
+      <div class="learn-row" data-step="get">
+        <p>Learning a voice needs one more official file. It stays on this computer.</p>
+        <button class="main" type="button" data-do="get">Download 49 MB</button>
+      </div>
+      <div class="learn-row" data-step="record">
+        <button class="main" type="button" data-do="record">Record</button>
+        <label>Language <select id="learn-language"></select></label>
+        <button type="button" data-do="file">Use a recording</button>
+        <input type="file" accept="audio/*" hidden>
+      </div>
+      <div class="learn-row" data-step="keep">
+        <label>Name <input id="learn-name" maxlength="24" autocomplete="off" required></label>
+        <button class="main" type="button" data-do="keep">Keep this voice</button>
+        <button type="button" data-do="hear">Listen</button>
+        <button type="button" data-do="redo">Start over</button>
+      </div>
+      <p id="learn-note" role="status"></p>
+      <p class="fine">Use your own voice, or one you have permission for.</p>
+    </div>
+  </form>
+</dialog>
+
+<template id="band">
+  <section class="band">
+    <header>
+      <button class="who" type="button" aria-haspopup="dialog"><span class="name"></span> <span class="language"></span></button>
+      <div class="local">
+        <button class="again" type="button" hidden>New take</button>
+        <div class="takes" role="group" aria-label="Takes" hidden>
+          <button class="earlier" type="button" aria-label="Earlier take"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+          <span></span>
+          <button class="later" type="button" aria-label="Later take"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+        </div>
+        <button class="edit" type="button" hidden>Edit text</button>
+        <button class="drop" type="button" hidden>Remove</button>
+      </div>
+    </header>
+    <div class="sheet">
+      <div class="said" aria-hidden="true"></div>
+      <textarea spellcheck="false" placeholder="Write what this voice should say."></textarea>
+    </div>
+  </section>
+</template>
+</body>
+</html>

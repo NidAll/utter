@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T09:28:20+00:00",
+  "title": "Design System: Utter",
+  "extensions": {
+    "colorMeta": {
+      "amelia-ground": {
+        "role": "primary",
+        "displayName": "Amelia's ground",
+        "canonical": "#F2553D",
+        "tonalRamp": [
+          "oklch(15% 0.069 31)",
+          "oklch(26% 0.118 31)",
+          "oklch(38% 0.167 31)",
+          "oklch(50% 0.197 31)",
+          "oklch(62% 0.197 31)",
+          "oklch(74% 0.158 31)",
+          "oklch(85% 0.098 31)",
+          "oklch(95% 0.039 31)"
+        ]
+      },
+      "amelia-ink": {
+        "role": "primary",
+        "displayName": "Amelia's ink",
+        "canonical": "#2A0705",
+        "tonalRamp": [
+          "oklch(15% 0.021 28)",
+          "oklch(26% 0.036 28)",
+          "oklch(38% 0.050 28)",
+          "oklch(50% 0.059 28)",
+          "oklch(62% 0.059 28)",
+          "oklch(74% 0.047 28)",
+          "oklch(85% 0.030 28)",
+          "oklch(95% 0.012 28)"
+        ]
+      },
+      "own-ground": {
+        "role": "neutral",
+        "displayName": "Your voice, ground",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(50% 0.000 90)",
+          "oklch(62% 0.000 90)",
+          "oklch(74% 0.000 90)",
+          "oklch(85% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "own-ink": {
+        "role": "neutral",
+        "displayName": "Your voice, ink",
+        "canonical": "#17191A",
+        "tonalRamp": [
+          "oklch(15% 0.001 229)",
+          "oklch(26% 0.002 229)",
+          "oklch(38% 0.003 229)",
+          "oklch(50% 0.004 229)",
+          "oklch(62% 0.004 229)",
+          "oklch(74% 0.003 229)",
+          "oklch(85% 0.002 229)",
+          "oklch(95% 0.001 229)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "The text",
+        "purpose": "What is written and said."
+      },
+      "title": {
+        "displayName": "Names",
+        "purpose": "A voice's name, a dialog's title."
+      },
+      "body": {
+        "displayName": "Controls",
+        "purpose": "Everything you press or read about the speech."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "settle",
+        "value": "cubic-bezier(.2, .8, .2, 1)",
+        "purpose": "Letters taking their shape, bands opening."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Main button",
+      "kind": "button",
+      "refersTo": "button-main",
+      "description": "The one action that matters now.",
+      "html": "<button class=\"ds-main\">Speak</button>",
+      "css": ".ds-main{min-height:3.25rem;padding:.5rem 1.5rem;border:0;border-radius:.5rem;background:#2A0705;color:#F2553D;font:650 1.125rem system-ui,sans-serif;cursor:pointer}.ds-main:hover{box-shadow:0 0 0 3px #2A0705}.ds-main:focus-visible{outline:3px solid #2A0705;outline-offset:2px}"
+    },
+    {
+      "name": "Quiet button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Every other action, as words.",
+      "html": "<button class=\"ds-quiet\">Edit text</button>",
+      "css": ".ds-quiet{min-height:2.75rem;padding:.5rem .9rem;border:0;border-radius:.5rem;background:transparent;color:#2A0705;font:500 1rem system-ui,sans-serif;cursor:pointer}.ds-quiet:hover{box-shadow:inset 0 0 0 2px currentColor}.ds-quiet:active{background:#2A0705;color:#F2553D}.ds-quiet:focus-visible{outline:3px solid #2A0705;outline-offset:2px}"
+    },
+    {
+      "name": "Voice band",
+      "kind": "custom",
+      "description": "One voice in the list: its ground, its ink, its name as it says it.",
+      "html": "<div class=\"ds-band\"><b style=\"font-weight:700\">Lo</b><b style=\"font-weight:740;translate:0 -.03em\">ui</b><b style=\"font-weight:530;translate:0 -.07em\">s</b><span>French</span></div>",
+      "css": ".ds-band{display:flex;align-items:center;padding:.5rem 1.5rem;background:#3A1029;color:#F6A3C4;font:500 2rem system-ui,sans-serif}.ds-band b{display:inline-block}.ds-band span{margin-left:auto;font-size:1rem}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "description": "Used only when adding a voice.",
+      "html": "<label class=\"ds-field\">Name <input value=\"Test reader\"></label>",
+      "css": ".ds-field{display:flex;align-items:center;gap:.75rem;color:#17191A;font:500 1rem system-ui,sans-serif}.ds-field input{min-height:2.75rem;padding:.4rem .75rem;border:2px solid #17191A;border-radius:.5rem;background:#fff;color:inherit;font:inherit}.ds-field input:focus-visible{outline:3px solid #17191A;outline-offset:2px}"
+    },
+    {
+      "name": "Save menu",
+      "kind": "custom",
+      "refersTo": "save-menu",
+      "description": "Reversed colours over the dock.",
+      "html": "<div class=\"ds-menu\"><button>Sound</button><button>Captions</button><button>Picture</button></div>",
+      "css": ".ds-menu{display:grid;width:max-content;padding:.35rem;border-radius:.75rem;background:#2A0705;box-shadow:0 0 0 4px #F2553D}.ds-menu button{min-height:2.75rem;padding:.5rem .9rem;border:0;border-radius:.5rem;background:transparent;color:#F2553D;text-align:left;font:500 1rem system-ui,sans-serif;cursor:pointer}.ds-menu button:hover{box-shadow:inset 0 0 0 2px currentColor}.ds-menu button:active{background:#F2553D;color:#2A0705}.ds-menu button:focus-visible{outline:3px solid #F2553D;outline-offset:-3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The voice sets the type",
+    "overview": "You write straight onto a wall of colour. When a voice speaks, the same words are set again from what was heard: a word that took longer is wider, a louder letter is heavier, a higher letter stands higher. The page is a record of a delivery, so two takes of one sentence look different, and nothing on it is there for decoration.\n\nThe tool around the words stays small and quiet: a name, a few plain words to press, one filled button, and the whole delivery drawn as a single stroke at the bottom.",
+    "keyCharacteristics": [
+      "One ground and one ink fill the window, and both belong to the voice.",
+      "The text is the editor, the player and the picture.",
+      "One family, moved along its weight and width axes by measured sound.",
+      "Flat: no shadows, borders between parts, cards or icons beyond the take arrows."
+    ],
+    "rules": [
+      {
+        "name": "The Two Colour Rule",
+        "body": "A band uses its voice's ground and ink and nothing else. A tint of the two may sit behind very large words only: behind small text it falls below 4.5:1 for ten voices.",
+        "section": "colors"
+      },
+      {
+        "name": "The Earned Colour Rule",
+        "body": "A colour means a voice. A new control, state or message never brings a hue of its own.",
+        "section": "colors"
+      },
+      {
+        "name": "The Measured Rule",
+        "body": "Width comes from a word's length in time, weight from loudness, height from pitch. No other cause may move those three. The voice list widens all names by one equal factor. Help sets the words wide, thick and raised as the key to the rest.",
+        "section": "typography"
+      },
+      {
+        "name": "The Fixed Line Rule",
+        "body": "Lines break where the plain text breaks. A word that needs room takes it from its neighbours in the line, so nothing jumps while it is being read.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do let sound cause every change of the type.",
+      "Do show what an action costs before it happens: megabytes for a download, \"for good\" for a deletion.",
+      "Do say why a control is off, right beside it.",
+      "Do give back what was removed: Undo stays until something is written.",
+      "Do say things in short plain sentences, in the words of the person using it."
+    ],
+    "donts": [
+      "Don't put a sidebar, a settings rail or a card around the text.",
+      "Don't use a colour that belongs to no voice.",
+      "Don't let a change of weight or width move a line break."
+    ]
+  }
+}
